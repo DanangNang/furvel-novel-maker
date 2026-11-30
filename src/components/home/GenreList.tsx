@@ -13,11 +13,17 @@ export function GenreList({
     showHeading = true,
     variant = "marquee",
 }: GenreListProps) {
+    const pillBaseClass =
+        "rounded-full border font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF]";
+    const activeClass = "border-[#6C63FF] bg-[#6C63FF] text-[#FFFFFF]";
+    const inactiveClass =
+        "border-[#E6E6EA] bg-[#FFFFFF] text-[#252525] hover:border-[#6C63FF] hover:bg-[#F7F7FA] hover:text-[#6C63FF] dark:border-[#2E2A47] dark:bg-[#1C192E] dark:text-[#E4E3EC] dark:hover:border-[#6C63FF] dark:hover:bg-[#25213B] dark:hover:text-[#FFFFFF]";
+
     if (variant === "pills") {
         return (
             <section aria-label="Explore by Genre" className="space-y-3">
                 {showHeading && (
-                    <h2 className="text-base font-semibold tracking-tight text-[#25213B]">
+                    <h2 className="text-base font-semibold tracking-tight text-[#25213B] dark:text-[#F4F4F7]">
                         Explore by Genre
                     </h2>
                 )}
@@ -32,9 +38,7 @@ export function GenreList({
                                 key={genre.id}
                                 href={`/genre/${genre.slug}`}
                                 aria-current={isActive ? "page" : undefined}
-                                className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${isActive
-                                        ? "border-[#6C63FF] bg-[#6C63FF] text-[#FFFFFF]"
-                                        : "border-[#E6E6EA] bg-[#FFFFFF] text-[#252525] hover:border-[#6C63FF] hover:bg-[#F7F7FA] hover:text-[#6C63FF]"
+                                className={`shrink-0 px-4 py-1.5 text-sm ${pillBaseClass} ${isActive ? activeClass : inactiveClass
                                     }`}
                             >
                                 {genre.name}
@@ -46,16 +50,15 @@ export function GenreList({
         );
     }
 
-    // Duplikasi daftar agar looping dari kanan ke kiri menyambung tanpa putus
     const loopingGenres = [...GENRES, ...GENRES];
 
     return (
         <section
             aria-label="Explore by Genre"
-            className="mx-auto w-full max-w-2xl space-y-3 text-center"
+            className="mx-auto w-full max-w-4xl space-y-4 text-center"
         >
             {showHeading && (
-                <h2 className="text-xs font-medium uppercase tracking-wider text-[#777777]">
+                <h2 className="text-xs font-medium uppercase tracking-wider text-[#777777] sm:text-sm dark:text-[#9D9BB0]">
                     Explore by Genre
                 </h2>
             )}
@@ -73,9 +76,7 @@ export function GenreList({
                                 href={`/genre/${genre.slug}`}
                                 tabIndex={isDuplicate ? -1 : undefined}
                                 aria-hidden={isDuplicate ? true : undefined}
-                                className={`mr-2.5 shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${isActive
-                                        ? "border-[#6C63FF] bg-[#6C63FF] text-[#FFFFFF]"
-                                        : "border-[#E6E6EA] bg-[#FFFFFF] text-[#252525] hover:border-[#6C63FF] hover:bg-[#F7F7FA] hover:text-[#6C63FF]"
+                                className={`mr-3 shrink-0 px-5 py-2.5 text-sm sm:text-base ${pillBaseClass} ${isActive ? activeClass : inactiveClass
                                     }`}
                             >
                                 {genre.name}

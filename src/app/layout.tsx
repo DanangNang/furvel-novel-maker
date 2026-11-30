@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.className}>
-      <body className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#252525]">
+      <body className="bg-furvel-pattern flex min-h-screen flex-col text-[#252525]">
         <AuthProvider>
           <Topbar />
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-8 sm:px-6 sm:pt-10">
