@@ -21,13 +21,11 @@ export function NovelCard({ novel, index = 0 }: NovelCardProps) {
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        setIsVisible(true);
-                        observer.unobserve(entry.target);
-                    }
+                    // Looping: muncul saat masuk viewport, menutup kembali ke bawah saat keluar
+                    setIsVisible(entry.isIntersecting);
                 });
             },
-            { threshold: 0.12 }
+            { threshold: 0.08 }
         );
 
         observer.observe(element);
@@ -38,17 +36,16 @@ export function NovelCard({ novel, index = 0 }: NovelCardProps) {
         .map((slug) => getGenreBySlug(slug)?.name ?? slug)
         .join(" · ");
 
-    // Jeda muncul berurutan per kartu dalam setiap baris (0ms, 120ms, 240ms)
-    const staggerDelay = `${(index % 3) * 120}ms`;
+    const staggerDelay = `${(index % 3) * 110}ms`;
 
     return (
         <article
             ref={cardRef}
             style={{ transitionDelay: isVisible ? staggerDelay : "0ms" }}
-            className={`group flex flex-col overflow-hidden rounded-xl border border-[#E6E6EA] bg-[#FFFFFF] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#6C63FF]/60 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+            className={`group flex flex-col overflow-hidden rounded-xl border border-[#E6E6EA] bg-[#FFFFFF] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#6C63FF]/60 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
                 }`}
         >
-            {/* Solid-Color Minimal Editorial Cover */}
+            {/* Cover Area (Judul & Subjudul cukup di sini) */}
             <div
                 role="img"
                 aria-label={`Cover illustration for ${novel.title}`}
@@ -60,42 +57,33 @@ export function NovelCard({ novel, index = 0 }: NovelCardProps) {
                         style={{ backgroundColor: novel.coverAccent }}
                         className="inline-block h-1.5 w-8 rounded-full"
                     />
-                    <span className="text-[11px] font-medium uppercase tracking-wider text-[#FFFFFF]/70">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#FFFFFF]/75">
                         Furvel
                     </span>
                 </div>
 
                 <div className="space-y-1">
-                    <p className="line-clamp-2 text-base font-semibold leading-snug tracking-tight text-[#FFFFFF]">
+                    <h3 className="line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-[#FFFFFF] transition-colors group-hover:text-[#FFFFFF]">
                         {novel.title}
-                    </p>
+                    </h3>
                     <p className="line-clamp-1 text-xs text-[#FFFFFF]/75">
                         {novel.subtitle}
                     </p>
                 </div>
             </div>
 
-            {/* Novel Metadata */}
-            <div className="flex flex-1 flex-col justify-between p-4">
-                <div className="space-y-1">
-                    <h3 className="line-clamp-1 text-base font-semibold tracking-tight text-[#25213B] transition-colors group-hover:text-[#6C63FF]">
-                        {novel.title}
-                    </h3>
-                    <p className="line-clamp-1 text-sm text-[#777777]">{novel.subtitle}</p>
-                </div>
-
-                <div className="mt-4 space-y-1 border-t border-[#E6E6EA] pt-3">
-                    <p className="text-xs font-medium text-[#252525]">{formattedGenres}</p>
-                    <p className="text-xs text-[#777777]">
-                        by{" "}
-                        <Link
-                            href={`/search?q=${encodeURIComponent(novel.authorUsername)}`}
-                            className="font-medium text-[#6C63FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF]"
-                        >
-                            {novel.authorUsername}
-                        </Link>
-                    </p>
-                </div>
+            {/* Bottom Metadata: Genre & Author */}
+            <div className="space-y-1 px-4 py-3.5">
+                <p className="text-xs font-medium text-[#252525]">{formattedGenres}</p>
+                <p className="text-xs text-[#777777]">
+                    by{" "}
+                    <Link
+                        href={`/search?q=${encodeURIComponent(novel.authorUsername)}`}
+                        className="font-medium text-[#6C63FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF]"
+                    >
+                        {novel.authorUsername}
+                    </Link>
+                </p>
             </div>
         </article>
     );

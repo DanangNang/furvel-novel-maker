@@ -37,10 +37,10 @@ export function Topbar() {
     return (
         <header className="sticky top-0 z-40 border-b border-[#E6E6EA] bg-[#FFFFFF]">
             <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-                {/* Left Side: Simple Furvel Wordmark */}
+                {/* Left Side: Furvel Wordmark */}
                 <Link
                     href="/"
-                    className="group inline-flex items-center gap-2 rounded-md text-lg font-semibold tracking-tight text-[#25213B] transition-colors hover:text-[#6C63FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF]"
+                    className="group inline-flex items-center gap-2 rounded-md text-xl font-bold tracking-tight text-[#25213B] transition-colors hover:text-[#6C63FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF]"
                 >
                     <BookOpen
                         className="h-5 w-5 text-[#6C63FF] transition-transform duration-200 group-hover:scale-105"
@@ -49,25 +49,40 @@ export function Topbar() {
                     <span>Furvel</span>
                 </Link>
 
-                {/* Right Side: About & Account */}
-                <nav aria-label="Primary Navigation" className="flex items-center gap-5 sm:gap-7">
+                {/* Right Side: Community, About & Account */}
+                <nav
+                    aria-label="Primary Navigation"
+                    className="flex items-center gap-5 sm:gap-7"
+                >
+                    <Link
+                        href="/community"
+                        className={`text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${pathname === "/community"
+                                ? "text-[#6C63FF]"
+                                : "text-[#25213B] hover:text-[#6C63FF]"
+                            }`}
+                    >
+                        Community
+                    </Link>
+
                     <Link
                         href="/about"
                         className={`text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${pathname === "/about"
-                            ? "text-[#6C63FF]"
-                            : "text-[#25213B] hover:text-[#6C63FF]"
+                                ? "text-[#6C63FF]"
+                                : "text-[#25213B] hover:text-[#6C63FF]"
                             }`}
                     >
                         About
                     </Link>
-
                     <DropdownMenu>
                         <DropdownMenuTrigger
                             aria-label="Account menu"
                             className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E6E6EA] bg-[#FFFFFF] px-3.5 py-2 text-sm font-medium text-[#25213B] transition-colors hover:border-[#6C63FF] hover:text-[#6C63FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF]"
                         >
                             <span>Account</span>
-                            <ChevronDown className="h-3.5 w-3.5 text-[#777777]" aria-hidden="true" />
+                            <ChevronDown
+                                className="h-3.5 w-3.5 text-[#777777]"
+                                aria-hidden="true"
+                            />
                         </DropdownMenuTrigger>
 
                         <DropdownMenuContent
@@ -77,13 +92,19 @@ export function Topbar() {
                             {isLoggedIn && user ? (
                                 <>
                                     <DropdownMenuLabel className="px-2.5 py-1.5">
-                                        <p className="text-sm font-medium text-[#25213B]">{user.name}</p>
-                                        <p className="text-xs font-normal text-[#777777]">{user.username}</p>
+                                        <p className="text-sm font-medium text-[#25213B]">
+                                            {user.name}
+                                        </p>
+                                        <p className="text-xs font-normal text-[#777777]">
+                                            {user.username}
+                                        </p>
                                     </DropdownMenuLabel>
                                     <DropdownMenuSeparator className="bg-[#E6E6EA]" />
                                     <DropdownMenuItem
                                         onClick={() =>
-                                            showTempFeedback(`Signed in as ${user.name} (${user.username})`)
+                                            showTempFeedback(
+                                                `Signed in as ${user.name} (${user.username})`
+                                            )
                                         }
                                         className="cursor-pointer rounded-lg px-2.5 py-2 text-sm text-[#252525] focus:bg-[#F7F7FA] focus:text-[#6C63FF]"
                                     >
@@ -92,7 +113,9 @@ export function Topbar() {
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
                                         onClick={() =>
-                                            showTempFeedback("Account settings are simulated in this preview.")
+                                            showTempFeedback(
+                                                "Account settings are simulated in this preview."
+                                            )
                                         }
                                         className="cursor-pointer rounded-lg px-2.5 py-2 text-sm text-[#252525] focus:bg-[#F7F7FA] focus:text-[#6C63FF]"
                                     >
@@ -141,6 +164,7 @@ export function Topbar() {
                     </DropdownMenu>
                 </nav>
             </div>
+
 
             {feedbackMessage && (
                 <div

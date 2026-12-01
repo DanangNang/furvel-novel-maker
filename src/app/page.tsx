@@ -27,7 +27,7 @@ export default function HomePage() {
 
         <Welcome />
         <SearchBar centered />
-        <GenreList variant="marquee" />
+        <GenreList />
 
         {/* Subtle Bottom Scroll Indicator */}
         <div
@@ -40,20 +40,18 @@ export default function HomePage() {
       </div>
 
       {/* Novel Discovery Grid */}
-      <section
-        aria-label="Novel Discovery"
-        className="space-y-5 border-t border-[#E6E6EA] bg-[#FFFFFF]/90 pt-10"
-      >
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-base font-semibold tracking-tight text-[#25213B]">
+      {/* Featured Stories Section — hapus bg-[#FFFFFF] / bg-white pada wrapper ini */}
+      <section aria-labelledby="featured-heading" className="space-y-6 pb-16 pt-4">
+        <div className="flex items-center justify-between">
+          <h2
+            id="featured-heading"
+            className="text-xl font-bold tracking-tight text-[#25213B] sm:text-2xl"
+          >
             Featured Stories
           </h2>
-          <span className="text-xs text-[#777777]">
-            {NOVELS.length} novels available
-          </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {NOVELS.map((novel, index) => (
             <NovelCard key={novel.id} novel={novel} index={index} />
           ))}

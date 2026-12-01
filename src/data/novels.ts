@@ -79,43 +79,4 @@ export const NOVELS: Novel[] = [
         coverAccent: "#6C63FF",
         chaptersCount: 51,
     },
-    {
-        id: "novel-7",
-        title: "Iron Meridian",
-        subtitle: "Ashes of the Seventh Ward",
-        description:
-            "A disgraced courier crosses a fractured megacity in forty-eight hours to deliver the key to a dormant defense grid.",
-        genres: ["action", "sci-fi"],
-        authorName: "Clara Vance",
-        authorUsername: "@claravance",
-        coverBg: "#25213B",
-        coverAccent: "#6C63FF",
-        chaptersCount: 31,
-    },
-    {
-        id: "novel-8",
-        title: "Glass Alibi",
-        subtitle: "The Rain at Harbor Street",
-        description:
-            "A defense attorney realizes the key witness in a high-profile disappearance is describing her own childhood home.",
-        genres: ["thriller", "mystery"],
-        authorName: "Julian Mercer",
-        authorUsername: "@jmercer",
-        coverBg: "#221E36",
-        coverAccent: "#6C63FF",
-        chaptersCount: 22,
-    },
-    {
-        id: "novel-9",
-        title: "Paper Lanterns",
-        subtitle: "Summer in Kamakura",
-        description:
-            "Over one quiet coastal summer, a ceramicist and a visiting violinist rebuild more than an old seaside studio.",
-        genres: ["romance", "drama"],
-        authorName: "Sora Takahashi",
-        authorUsername: "@sorat",
-        coverBg: "#312C4D",
-        coverAccent: "#6C63FF",
-        chaptersCount: 18,
-    },
 ];

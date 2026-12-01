@@ -37,7 +37,6 @@ export function Welcome() {
 
     const lastFrameTimeRef = useRef<number>(0);
 
-    // Reset saat status login berubah
     useEffect(() => {
         setPhraseIndex(0);
         setDisplayedText("");
@@ -56,14 +55,13 @@ export function Welcome() {
 
             const elapsed = now - lastFrameTimeRef.current;
 
-            // Kecepatan halus & konsisten berbasis frame layar
-            let delay = 52; // kecepatan mengetik
+            let delay = 52;
             if (!isDeleting && displayedText.length === currentPhrase.length) {
-                delay = 2200; // jeda saat satu kalimat selesai
+                delay = 2200;
             } else if (isDeleting && displayedText.length > 0) {
-                delay = 28; // kecepatan menghapus lebih cepat & mulus
+                delay = 28;
             } else if (isDeleting && displayedText.length === 0) {
-                delay = 320; // jeda singkat sebelum kalimat berikutnya
+                delay = 320;
             }
 
             if (elapsed >= delay) {
@@ -101,12 +99,13 @@ export function Welcome() {
             <div className="space-y-3 sm:space-y-4">
                 <h1
                     aria-label={currentFullPhrase}
-                    className="flex min-h-[1.25em] items-center justify-center whitespace-nowrap text-[clamp(1.4rem,4.6vw,3.85rem)] font-bold tracking-tight text-[#25213B]"
+                    className="flex h-[1.35em] items-center justify-center whitespace-nowrap text-[clamp(1.4rem,4.6vw,3.85rem)] font-bold leading-[1.35] tracking-tight text-[#25213B]"
                 >
-                    <span>{displayedText}</span>
+                    <span>{displayedText || "\u200B"}</span>
                     <span
                         aria-hidden="true"
-                        className="animate-cursor-blink ml-1 inline-block h-[0.82em] w-[3px] shrink-0 bg-[#6C63FF] sm:ml-1.5 sm:w-[4px]"
+                        className={`animate-cursor-blink inline-block h-[0.8em] w-[3px] shrink-0 bg-[#6C63FF] sm:w-[4px] ${displayedText.length > 0 ? "ml-1.5 sm:ml-2" : "ml-0"
+                            }`}
                     />
                 </h1>
                 <p className="text-sm font-medium text-[#777777] sm:text-lg lg:text-xl">

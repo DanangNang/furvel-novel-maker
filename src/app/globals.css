@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #252525;
@@ -31,7 +35,6 @@
   body {
     background-color: #ffffff;
     color: #252525;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -65,10 +68,12 @@
 }
 
 @keyframes cursor-blink {
+
   0%,
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.15;
   }
@@ -84,4 +89,17 @@
   .animate-cursor-blink {
     animation: none;
   }
+}
+
+.mask-marquee-edges {
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000000 10%,
+      #000000 90%,
+      transparent 100%);
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000000 10%,
+      #000000 90%,
+      transparent 100%);
 }
